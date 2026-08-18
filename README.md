@@ -2,7 +2,7 @@
 
 A single-page player reference for **Cyberpunk RED** (R. Talsorian Games): rules crash course, Night City 2045 lore, a slang glossary for roleplay voice, and an image-model prompting guide for character art (style targets, fashion-style vocabulary, palette notes, ready-to-use portrait prompts).
 
-**Live page:** https://ellyseum.github.io/cyberpunk-red-guide/
+**Live page:** https://ellyseum.me/cyberpunk-red-guide/
 
 | File | What it is |
 |---|---|
