@@ -54,7 +54,7 @@
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#era">The Era</a><a href="#rules">Core Rules</a><a href="#roles">Roles</a><a href="#chargen">Character Creation</a><a href="#combat">Combat</a><a href="#chrome">Cyberware</a><a href="#net">Netrunning</a><a href="#city">Night City</a><a href="#slang">Slang</a><a href="#visual">Image Prompts</a><a href="#refs">References</a>
+  <a href="#era">The Era</a><a href="#rules">Core Rules</a><a href="#roles">Roles</a><a href="#chargen">Character Creation</a><a href="#combat">Combat</a><a href="#chrome">Cyberware</a><a href="#net">Netrunning</a><a href="#city">Night City</a><a href="#slang">Slang</a><a href="#visual">Image Prompts</a><a href="#tools">Table Tools</a><a href="#refs">References</a>
 </div></nav>
 
 <section id="era"><div class="wrap">
@@ -269,6 +269,75 @@ painted illustration, high-contrast chiaroscuro. Dust-orange overcast, cool inte
 backlight, muted desaturated palette.</pre>
 </div></section>
 
+<section id="tools"><div class="wrap">
+<h2>Table Tools</h2>
+<p class="dim">Everything below runs entirely in this page — no server, no account. The character keeper and initiative tracker persist in your browser's localStorage; the roll log lasts for the tab session.</p>
+<style>
+  .tool input[type=text],.tool input[type=number],.tool textarea,.tool select{background:#120d0b;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:6px 8px;font:inherit}
+  .tool input[type=number]{width:70px}
+  .tool button{background:#3a1d18;border:1px solid var(--rust);color:var(--amber);border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer}
+  .tool button:hover{background:#4d251d;color:#fff}
+  .tool label{color:var(--dim);font-size:.85rem;margin-right:4px}
+  .rollout{min-height:26px;margin-top:10px;font-size:1.02rem}
+  .rollout .big{font-size:1.3rem;font-weight:700;color:#fff}
+  .ok{color:#7fd47f}.bad{color:var(--red)}.crit{color:var(--cyan)}.fum{color:var(--magenta)}
+  #rolllog{list-style:none;padding:0;margin:8px 0 0;font-size:.82rem;color:var(--dim);max-height:120px;overflow-y:auto}
+  #initlist{list-style:none;padding:0;margin:10px 0 0}
+  #initlist li{padding:5px 10px;border:1px solid var(--line);border-radius:4px;margin:4px 0;display:flex;justify-content:space-between;background:var(--panel2)}
+  #initlist li.active{border-color:var(--red);background:#33120f}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin:10px 0}
+  .statgrid label{display:block;font-size:.75rem;color:var(--amber)}
+  .statgrid input{width:100%}
+  .lp-out dt{margin-top:6px}
+</style>
+
+<h3>Dice — Skill Check &amp; Damage</h3>
+<div class="card tool">
+  <label>STAT + Skill + mods</label><input type="number" id="skmod" value="10">
+  <label>vs DV</label><input type="number" id="skdv" value="15">
+  <button onclick="rollSkill()">Roll d10</button>
+  &nbsp;·&nbsp;
+  <label>Damage</label><select id="dmgn"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select><label>d6</label>
+  <button onclick="rollDmg()">Roll damage</button>
+  <div class="rollout" id="rollout"></div>
+  <ul id="rolllog"></ul>
+</div>
+
+<h3>Initiative Tracker</h3>
+<div class="card tool">
+  <input type="text" id="iname" placeholder="name" size="14">
+  <input type="number" id="ival" placeholder="init">
+  <button onclick="initAdd()">Add</button>
+  <button onclick="initNext()">Next turn</button>
+  <button onclick="initClear()">Clear</button>
+  <ul id="initlist"></ul>
+</div>
+
+<h3>Character Keeper <span class="dim" style="font-weight:400;font-size:.8rem">(auto-saves locally)</span></h3>
+<div class="card tool" id="charkeeper">
+  <input type="text" data-k="handle" placeholder="handle" size="16">
+  <input type="text" data-k="role" placeholder="role" size="12">
+  <input type="text" data-k="rank" placeholder="role rank" size="8">
+  <div class="statgrid" id="statgrid"></div>
+  <div style="margin:8px 0"><strong>HP:</strong> <input type="number" data-k="hpcur" style="width:64px"> / <span id="hpmax" class="accent">—</span> <span class="dim">(10 + 5 × avg(BODY, WILL) rounded up · ≤half = Seriously Wounded, −2 all checks)</span></div>
+  <textarea data-k="skills" rows="3" style="width:100%" placeholder="skills (name +total, one per line)"></textarea>
+  <textarea data-k="gear" rows="3" style="width:100%;margin-top:6px" placeholder="gear, cyberware (+ Humanity), armor SP"></textarea>
+  <textarea data-k="notes" rows="3" style="width:100%;margin-top:6px" placeholder="notes, contacts, lifepath"></textarea>
+  <div style="margin-top:8px">
+    <button onclick="charExport()">Export JSON</button>
+    <button onclick="document.getElementById('charfile').click()">Import</button>
+    <input type="file" id="charfile" accept=".json" style="display:none" onchange="charImport(this)">
+    <button onclick="charWipe()">Wipe</button>
+  </div>
+</div>
+
+<h3>Lifepath Spinner <span class="dim" style="font-weight:400;font-size:.8rem">(condensed inspiration — the corebook tables carry the real detail)</span></h3>
+<div class="card tool">
+  <button onclick="lifepath()">Spin a life</button>
+  <dl class="lp-out" id="lpout"></dl>
+</div>
+</div></section>
+
 <section id="refs"><div class="wrap">
 <h2>Reference Links</h2>
 <ul>
@@ -281,5 +350,118 @@ backlight, muted desaturated palette.</pre>
 </div></section>
 
 <footer><div class="wrap">Compiled from R. Talsorian Games material, the Roll20 RED compendium, the Cyberpunk Wiki, and official art sources. For table use — check rulings against the corebook where it matters.</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d10=()=>Math.floor(Math.random()*10)+1, d6=()=>Math.floor(Math.random()*6)+1;
+
+/* ---- roll log (sessionStorage) ---- */
+function logRoll(html){
+  const log=JSON.parse(sessionStorage.getItem("cpr-log")||"[]");
+  log.unshift(html); if(log.length>30)log.pop();
+  sessionStorage.setItem("cpr-log",JSON.stringify(log)); renderLog();
+}
+function renderLog(){
+  $("rolllog").innerHTML=JSON.parse(sessionStorage.getItem("cpr-log")||"[]").map(h=>`<li>${h}</li>`).join("");
+}
+
+/* ---- skill check: beat the DV, ties fail; nat 10 adds a d10, nat 1 subtracts one ---- */
+function rollSkill(){
+  const mod=+$("skmod").value||0, dv=+$("skdv").value||0;
+  const r=d10(); let total, detail;
+  if(r===10){const b=d10(); total=10+b+mod; detail=`<span class="crit">nat 10! +${b}</span>`;}
+  else if(r===1){const b=d10(); total=1-b+mod; detail=`<span class="fum">nat 1! −${b}</span>`;}
+  else{total=r+mod; detail=`d10=${r}`;}
+  const verdict= total>dv?`<span class="ok">SUCCESS</span>`:(total===dv?`<span class="bad">FAIL (tie — must beat DV)</span>`:`<span class="bad">FAIL</span>`);
+  const line=`Check: <span class="big">${total}</span> vs DV ${dv} — ${verdict} <span class="dim">(${detail} + ${mod})</span>`;
+  $("rollout").innerHTML=line; logRoll(line);
+}
+
+/* ---- damage: 2+ sixes on the dice = Critical Injury ---- */
+function rollDmg(){
+  const n=+$("dmgn").value, dice=Array.from({length:n},d6);
+  const sum=dice.reduce((a,b)=>a+b,0), sixes=dice.filter(x=>x===6).length;
+  const crit=sixes>=2?` <span class="crit">CRITICAL INJURY — +5 bonus dmg, roll 2d6 on the injury table</span>`:"";
+  const line=`Damage: <span class="big">${sum}</span> <span class="dim">[${dice.join(", ")}]</span>${crit} <span class="dim">— armor SP subtracts, then ablates 1</span>`;
+  $("rollout").innerHTML=line; logRoll(line);
+}
+
+/* ---- initiative (localStorage) ---- */
+let init=JSON.parse(localStorage.getItem("cpr-init")||'{"list":[],"turn":0}');
+function initSave(){localStorage.setItem("cpr-init",JSON.stringify(init)); initRender();}
+function initAdd(){
+  const n=$("iname").value.trim(); if(!n)return;
+  const v=$("ival").value===""?d10():+$("ival").value;
+  init.list.push({n,v}); init.list.sort((a,b)=>b.v-a.v);
+  $("iname").value=""; $("ival").value=""; initSave();
+}
+function initNext(){ if(init.list.length){init.turn=(init.turn+1)%init.list.length; initSave();} }
+function initClear(){ init={list:[],turn:0}; initSave(); }
+function initRender(){
+  $("initlist").innerHTML=init.list.map((e,i)=>`<li class="${i===init.turn?'active':''}"><span>${e.n}</span><b>${e.v}</b></li>`).join("");
+}
+
+/* ---- character keeper (localStorage, auto-save) ---- */
+const STATS=["INT","REF","DEX","TECH","COOL","WILL","LUCK","MOVE","BODY","EMP"];
+$("statgrid").innerHTML=STATS.map(s=>`<div><label>${s}</label><input type="number" data-k="st_${s}" min="1" max="10"></div>`).join("");
+const charEls=[...document.querySelectorAll("#charkeeper [data-k]")];
+function charLoad(){
+  const c=JSON.parse(localStorage.getItem("cpr-char")||"{}");
+  charEls.forEach(el=>{el.value=c[el.dataset.k]??"";}); hpCalc();
+}
+function charSave(){
+  const c={}; charEls.forEach(el=>{if(el.value!=="")c[el.dataset.k]=el.value;});
+  localStorage.setItem("cpr-char",JSON.stringify(c)); hpCalc();
+}
+function hpCalc(){
+  const b=+((charEls.find(e=>e.dataset.k==="st_BODY")||{}).value)||0;
+  const w=+((charEls.find(e=>e.dataset.k==="st_WILL")||{}).value)||0;
+  $("hpmax").textContent=(b&&w)?10+5*Math.ceil((b+w)/2):"—";
+}
+charEls.forEach(el=>el.addEventListener("input",charSave));
+function charExport(){
+  const blob=new Blob([localStorage.getItem("cpr-char")||"{}"],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=((JSON.parse(localStorage.getItem("cpr-char")||"{}").handle)||"character")+".json"; a.click();
+}
+function charImport(inp){
+  const f=inp.files[0]; if(!f)return;
+  f.text().then(t=>{JSON.parse(t); localStorage.setItem("cpr-char",t); charLoad();})
+   .catch(()=>alert("Not valid JSON"));
+  inp.value="";
+}
+function charWipe(){ if(confirm("Wipe the saved character?")){localStorage.removeItem("cpr-char"); charLoad();} }
+
+/* ---- lifepath spinner (condensed paraphrase of the table categories) ---- */
+const LP={
+ "Cultural origin":["North American","South/Central American","Western European","Eastern European","Middle Eastern / North African","Sub-Saharan African","South Asian","Southeast Asian","East Asian","Oceanian / Pacific Islander"],
+ "Personality":["shy and secretive","rebellious and antisocial","proud and aloof","moody and headstrong","picky and nervous","stable and serious","silly and fluff-headed","sneaky and deceptive","detached and intellectual","friendly and outgoing"],
+ "Clothing style":["Generic Chic","Leisurewear","Urban Flash","Businesswear","High Fashion","Bohemian","Bag Lady Chic","Asia Pop","Nomad Leathers"],
+ "Values most":["money","honor","their word","honesty","knowledge","vengeance","love","power","family","friendship"],
+ "Feels about people":["nearly everyone is worth trusting","people deserve a fair shake","most are decent if you're careful","neutral — take them one at a time","keeps a polite distance","trusts a proven few","everybody wants something","people are tools or obstacles","actively avoids getting close","openly hostile until proven otherwise"],
+ "Family background":["corporate execs","corporate managers","corporate technicians","a nomad pack","a ganger 'family'","combat-zone poor","urban homesteaders","an arcology family","a celebrity family","edgerunners"],
+ "Childhood":["ran wild on the streets","a safe corporate enclave","raised in a nomad convoy","a decaying once-nice suburb","corporate luxury, high above it all","a combat-zone hellhole","a quiet small town outside the city","a packed megabuilding floor","moving constantly, never one home","back rooms of the family business"],
+ "Family crisis":["family lost everything in the war","someone was imprisoned or exiled","betrayed by someone trusted","you're the only survivor","in debt to dangerous people","scattered across the NUSA","a corp holds a vendetta against them","addiction hollowed the family out","they simply vanished one day","they disowned you"],
+ "Life goal":["settle a score with a rival","protect the neighborhood","get rich, whatever it takes","dig up the truth and publish it","get famous — really famous","a better life for the family","revenge on those responsible","real power in this town","get out of Night City for good","just survive to next month"]
+};
+const LP_FRIEND=["like a sibling to you","a partner from an old job","a mentor or teacher","a childhood friend who stayed","a relative who kept in touch","an old lover, still friendly","someone you owe your life","someone who owes you theirs"];
+const LP_ENEMY_WHO=["an ex-friend","an ex-lover","an estranged relative","a childhood rival","someone who works for you","someone you work for","a former partner","a corp exec","a boostergang leader","a cop with a grudge"];
+const LP_ENEMY_WHY=["you humiliated them publicly","you cost them a job or rank","they blame you for a death","a deal went bad between you","you left them behind on a gig","romantic fallout, badly handled","you exposed something they hid","simple jealousy that curdled"];
+const LP_ENEMY_DO=["avoids you but seethes","spreads your name in the wrong rooms","will hire someone eventually","confronts you on sight","is patiently building a case","wants you dead, no theatrics"];
+const LP_LOVE=["they died, and it wasn't an accident","they vanished without a word","it just didn't work","a corp job took them to another city","they chose the gang over you","they're in prison because of you","a rival stole them away","one of you had to leave to survive","they went cold after the chrome","you still see them sometimes, and it aches"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function lifepath(){
+  let out="";
+  for(const k in LP) out+=`<dt>${k}</dt><dd>${pick(LP[k])}</dd>`;
+  const nF=Math.max(0,d10()-7), nE=Math.max(0,d10()-7), nL=Math.max(0,d10()-7);
+  out+=`<dt>Friends (${nF})</dt><dd>${nF?Array.from({length:nF},()=>pick(LP_FRIEND)).join(" · "):"you travel light"}</dd>`;
+  out+=`<dt>Enemies (${nE})</dt><dd>${nE?Array.from({length:nE},()=>`${pick(LP_ENEMY_WHO)} — ${pick(LP_ENEMY_WHY)}; ${pick(LP_ENEMY_DO)}`).join("<br>"):"nobody's hunting you — yet"}</dd>`;
+  out+=`<dt>Tragic love affairs (${nL})</dt><dd>${nL?Array.from({length:nL},()=>pick(LP_LOVE)).join("<br>"):"the heart's intact so far"}</dd>`;
+  $("lpout").innerHTML=out;
+}
+
+/* boot */
+renderLog(); initRender(); charLoad();
+</script>
 </body>
 </html>
