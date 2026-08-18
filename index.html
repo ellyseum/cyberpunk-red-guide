@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberpunk RED — Player Reference &amp; Image-Prompt Guide</title>
+<style>
+  :root{
+    --bg:#16100e; --panel:#1f1614; --panel2:#241a17; --ink:#e8ddd6; --dim:#a89890;
+    --red:#e5484d; --rust:#c9662a; --amber:#e8a33d; --cyan:#4cc9d4; --magenta:#d64ca8;
+    --line:#3a2a24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+  header{padding:48px 24px 28px;background:linear-gradient(180deg,#2b1310 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 8px}
+  h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:.5px}
+  h1 .red{color:var(--red)}
+  .sub{color:var(--dim);margin:0}
+  nav{position:sticky;top:0;background:rgba(22,16,14,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);z-index:5;overflow-x:auto;white-space:nowrap;padding:10px 16px}
+  nav a{color:var(--amber);text-decoration:none;margin-right:18px;font-size:.9rem}
+  nav a:hover{color:var(--red)}
+  section{padding:34px 24px 6px}
+  h2{color:var(--red);font-size:1.45rem;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:0}
+  h3{color:var(--amber);font-size:1.08rem;margin:26px 0 8px}
+  b,strong{color:#fff}
+  .accent{color:var(--cyan)}
+  .m{color:var(--magenta)}
+  code{background:#2b201c;color:var(--amber);padding:1px 6px;border-radius:4px;font-size:.9em}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem}
+  th{color:var(--amber);text-align:left;border-bottom:1px solid var(--rust);padding:6px 10px}
+  td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:top}
+  .tblwrap{overflow-x:auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:6px;padding:14px 18px;margin:14px 0}
+  .card.cyan{border-left-color:var(--cyan)}
+  .card.red{border-left-color:var(--red)}
+  .card.mag{border-left-color:var(--magenta)}
+  pre{background:#120d0b;border:1px solid var(--line);border-radius:6px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:#d9cfc7;font:.86rem/1.55 Consolas,monospace;overflow-x:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .tag{display:inline-block;background:#2b201c;border:1px solid var(--line);color:var(--amber);border-radius:12px;padding:0 10px;font-size:.8rem;margin:2px 3px 2px 0}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+  .dim{color:var(--dim)}
+  a{color:var(--cyan)}
+  footer{padding:30px 24px 50px;color:var(--dim);font-size:.85rem}
+  dt{color:var(--amber);font-weight:600;margin-top:8px}
+  dd{margin:0 0 4px 18px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>CYBERPUNK <span class="red">RED</span> — Player Reference</h1>
+  <p class="sub">Night City, 2045 · The Time of the Red · rules crash course, lore, roleplay voice, and an image-model prompting guide</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#era">The Era</a><a href="#rules">Core Rules</a><a href="#roles">Roles</a><a href="#chargen">Character Creation</a><a href="#combat">Combat</a><a href="#chrome">Cyberware</a><a href="#net">Netrunning</a><a href="#city">Night City</a><a href="#slang">Slang</a><a href="#visual">Image Prompts</a><a href="#refs">References</a>
+</div></nav>
+
+<section id="era"><div class="wrap">
+<h2>The Era in Two Minutes</h2>
+<p><strong>It's 2045.</strong> Twenty-two years ago the 4th Corporate War ended when a <strong>mini-nuke leveled Arasaka Tower</strong> and took downtown Night City with it ("the Towers went up"). Around the same time, dying netrunner legend <strong>Rache Bartmoss</strong> released the <span class="accent">R.A.B.I.D.S.</span> virus that killed the global NET — the <strong>DataKrash</strong> — and unshackled military AIs that still haunt cyberspace. Dust and fallout turned the sky <span class="m">rust-red for two years</span>; the name stuck even after the sky cleared.</p>
+<p>Now Night City is a <strong>half-rebuilt free city-state</strong>: construction cranes next to ruins, gangs running whole districts, corps regional and cautious instead of god-tier. <strong>Arasaka is exiled to Japan</strong> and universally hated; <strong>Militech is nationalized</strong> under the NUSA. The NET is local-only — runners physically break into buildings to jack in. Everything you know from 2077/Edgerunners is <strong>30 years in the future</strong>: no finished Blackwall, no abandoned Pacifica (it's a hopeful theme-park development right now), no seamless citywide net.</p>
+</div></section>
+
+<section id="rules"><div class="wrap">
+<h2>Core Rules</h2>
+<div class="card"><strong>The one mechanic:</strong> <code>1d10 + STAT + Skill</code> vs a <strong>Difficulty Value (DV)</strong> — and you must <em>beat</em> the DV, a tie fails. Opposed checks: both sides roll; <strong>defender wins ties</strong>.<br>
+Natural <strong>10</strong> → roll another d10 and <strong>add</strong> it (once, no cascade). Natural <strong>1</strong> → roll another d10 and <strong>subtract</strong> it.</div>
+<div class="tblwrap"><table>
+<tr><th>DV</th><th>Feels like</th></tr>
+<tr><td>13</td><td>Everyday</td></tr><tr><td>15</td><td>Difficult</td></tr><tr><td>17</td><td>Professional</td></tr><tr><td>21</td><td>Heroic</td></tr><tr><td>24</td><td>Incredible</td></tr>
+</table></div>
+<h3>The Ten STATs</h3>
+<ul>
+<li><strong>INT</strong> reasoning &amp; knowledge · <strong>REF</strong> ranged attacks &amp; initiative · <strong>DEX</strong> melee &amp; evasion · <strong>TECH</strong> hands-on craft/repair · <strong>COOL</strong> composure &amp; intimidation</li>
+<li><strong>WILL</strong> grit &amp; resisting fear · <strong>LUCK</strong> a <span class="accent">spendable pool</span> you burn to boost rolls (refreshes) · <strong>MOVE</strong> speed (MOVE×2 m per Move) · <strong>BODY</strong> muscle, HP, death saves · <strong>EMP</strong> empathy — <span class="m">eroded by chrome</span></li>
+</ul>
+</div></section>
+
+<section id="roles"><div class="wrap">
+<h2>The Ten Roles</h2>
+<div class="tblwrap"><table>
+<tr><th>Role</th><th>Ability</th><th>What it actually does</th></tr>
+<tr><td><strong>Rockerboy</strong></td><td class="accent">Charismatic Impact</td><td>Call in favors from your <strong>fans</strong> — small stuff at low rank, private-army loyalty at rank 9–10. Fail the ask and that fan group is burned for a week.</td></tr>
+<tr><td><strong>Solo</strong></td><td class="accent">Combat Awareness</td><td>Split your rank across combat perks each round: initiative, threat detection, precision attack, bonus damage, damage reduction, fumble recovery. The dedicated killer.</td></tr>
+<tr><td><strong>Netrunner</strong></td><td class="accent">Interface</td><td>Jack into local architectures via cyberdeck; rank sets NET actions per turn and unlocks the runner verb set (see Netrunning).</td></tr>
+<tr><td><strong>Tech</strong></td><td class="accent">Maker</td><td>Field-repair, upgrade, fabricate, and <strong>invent</strong> gear. Jury-rig anything for 10 min/rank. The party's gear economy.</td></tr>
+<tr><td><strong>Medtech</strong></td><td class="accent">Medicine</td><td>Surgery, pharmaceuticals, cryo. Brew doses from raw materials; drag people back from Mortally Wounded.</td></tr>
+<tr><td><strong>Media</strong></td><td class="accent">Credibility</td><td>Passive rumor feed (GM rolls for you twice a week) + active investigation + publish stories people believe — more evidence, more belief.</td></tr>
+<tr><td><strong>Exec</strong></td><td class="accent">Teamwork</td><td>Corporate operator; spend your action to add your STAT to an ally's roll. Some walls only fall to an assisted roll.</td></tr>
+<tr><td><strong>Lawman</strong></td><td class="accent">Backup</td><td>Whistle up NPC reinforcements — scale and speed grow with rank. Changes the temperature of any scene.</td></tr>
+<tr><td><strong>Fixer</strong></td><td class="accent">Operator</td><td>Haggle, source illegal gear via the Midnight Market, trade in <strong>favors as currency</strong>. Favors have memory.</td></tr>
+<tr><td><strong>Nomad</strong></td><td class="accent">Moto</td><td>Family motorpool access — vehicles, repairs, logistics, and a whole clan behind you.</td></tr>
+</table></div>
+</div></section>
+
+<section id="chargen"><div class="wrap">
+<h2>Character Creation</h2>
+<div class="grid">
+<div class="card"><strong>Streetrat</strong> <span class="dim">(fastest)</span><br>Pick a Role, roll 1d10 on its template table, copy the array verbatim. Template gear + <code>500eb</code>.</div>
+<div class="card"><strong>Edgerunner</strong> <span class="dim">(fast &amp; dirty)</span><br>Roll STATs, adjust your Role's default skills up to <strong>90 points</strong> (Role-listed skills only). Template gear + <code>500eb</code>.</div>
+<div class="card cyan"><strong>Complete Package</strong> <span class="dim">(full control)</span><br><strong>62 points</strong> across 10 STATs (floor 2, cap 8) · <strong>86 points</strong> across all 66 skills · <code>2,550eb</code> gear + <code>800eb</code> earmarked for <span class="m">fashion &amp; fashionware</span>.</div>
+</div>
+<h3>Lifepath — every character runs it</h3>
+<p>A chain of 1d10 tables that hands the GM your plot hooks: <span class="tag">Cultural Origins</span><span class="tag">Personality</span><span class="tag">Clothing Style</span><span class="tag">Hairstyle</span><span class="tag">Values</span><span class="tag">Family Background</span><span class="tag">Childhood Environment</span><span class="tag">Family Crisis</span><span class="tag">Friends</span><span class="tag">Enemies</span><span class="tag">Tragic Love Affairs</span><span class="tag">Life Goals</span></p>
+<p>Friends/Enemies/Love Affairs count = <code>1d10 − 7</code> (min 0) each, then roll details per entry. Every Role also has its <strong>own mini-lifepath</strong> (a Rockerboy rolls what kind of act, who's in the group, who's gunning for them; a Netrunner rolls their workspace; an Exec rolls how evil their corp is).</p>
+<h3>Money &amp; life upkeep</h3>
+<div class="tblwrap"><table>
+<tr><th>Category</th><th>Base eb</th><th>Category</th><th>Base eb</th></tr>
+<tr><td>Cheap</td><td>10</td><td>Expensive</td><td>500</td></tr>
+<tr><td>Everyday</td><td>20</td><td>Very Expensive</td><td>1,000</td></tr>
+<tr><td>Costly</td><td>50</td><td>Luxury</td><td>5,000</td></tr>
+<tr><td>Premium</td><td>100</td><td>Super Luxury</td><td>10,000+</td></tr>
+</table></div>
+<p>Monthly <strong>Lifestyle</strong> (kibble → fresh food) and <strong>Housing</strong> (cube hotel → luxury) costs anchor the scarcity economy; first month free for new PCs. Downtime income = <strong>The Hustle</strong>, a weekly Role-specific gig roll. Advancement is <strong>Improvement Points</strong>: skills cost <code>new rank × 10 IP</code>, Role abilities <code>new rank × 5 IP</code>; STATs are basically fixed at creation — spend the 62 points wisely.</p>
+</div></section>
+
+<section id="combat"><div class="wrap">
+<h2>Combat Cheat Sheet</h2>
+<ul>
+<li><strong>Initiative</strong> <code>REF + 1d10</code>. A round ≈ 3 seconds. Your turn = <strong>1 Move + 1 Action</strong>.</li>
+<li><strong>Ranged</strong> <code>REF + weapon skill + 1d10</code> vs a <strong>range-band DV</strong> (pistol: 0–6m DV13 · 7–12m DV15 · 13–25m DV20 · 26–50m DV25).</li>
+<li><strong>Melee</strong> <code>DEX + skill</code> opposed by <code>DEX + Evasion</code>; melee ignores <strong>half armor SP</strong>. Brawling gets <strong>two attacks</strong> per Action.</li>
+<li><strong>Armor</strong>: SP subtracts from damage, and <span class="m">ablates</span> — every hit it absorbs shaves 1 SP until repaired.</li>
+<li><strong>HP</strong> = <code>10 + 5 × ⌈(BODY+WILL)/2⌉</code>. Seriously Wounded (≤ half HP): <strong>−2 all checks</strong>. Mortally Wounded (&lt;1 HP): <strong>−4 checks, −6 MOVE</strong>, start rolling <strong>Death Saves</strong> — 1d10 <em>under</em> BODY each turn, cumulative −1 penalty per save taken, one failure = dead.</li>
+<li><strong>Critical Injuries</strong>: two or more 6s on the damage dice → +5 damage and a 2d6 roll on the injury table (collapsed lung → dismemberment).</li>
+<li><strong>Stabilize</strong>: <code>TECH + First Aid/Paramedic</code> DV10/13/15 by wound state; natural healing = BODY HP per rest day.</li>
+</ul>
+</div></section>
+
+<section id="chrome"><div class="wrap">
+<h2>Cyberware &amp; Humanity</h2>
+<div class="card red"><strong>Every real implant costs Humanity.</strong> Chargen installs use the flat listed HL; installs during play roll dice (riskier). Every 10 Humanity lost = <strong>−1 EMP</strong>. Humanity <em>and</em> EMP at 0 = <span class="m">cyberpsychosis</span> — the GM takes your sheet. Fashionware is free; therapy can claw Humanity back.</div>
+<ul>
+<li><strong>Fashionware</strong> — glow tattoos, shifting hair/skin/eye color. Zero HL, pure style.</li>
+<li><strong>Neuralware</strong> — needs a Neural Link (500eb). <strong>Sandevistan</strong> (500eb, HL 7/2d6): reaction-time burst. <strong>Kerenzikov</strong> (500eb, HL 14/4d6): always-on reflex boost.</li>
+<li><strong>Cyberoptics</strong> — base Cybereye (100eb, HL 7/2d6), 3 option slots: targeting, low-light, recording.</li>
+<li><strong>Cyberaudio</strong> — amps, radio, recording.</li>
+<li><strong>Cyberlimbs</strong> — Cyberarm (4 slots, free standard hand), Cyberleg (3 slots): weapon mounts, strength, grip.</li>
+<li><strong>Borgware</strong> — full-body conversion, shoulder-mount extra limbs. Enormous HL; the road to losing yourself.</li>
+</ul>
+</div></section>
+
+<section id="net"><div class="wrap">
+<h2>Netrunning (post-DataKrash)</h2>
+<p>No global net. Architectures are <strong>local</strong> — a building, a campus — so the runner <strong>physically infiltrates with the team</strong> and jacks in via hardline. An architecture is a stack of <strong>floors</strong>, each holding one thing: a password, a file, a control node, or <span class="m">Black ICE</span>.</p>
+<p><strong>NET verbs</strong> (Interface rank = actions per turn): <span class="tag">Backdoor</span> break password <span class="tag">Pathfinder</span> map floors <span class="tag">Eye-Dee</span> identify file <span class="tag">Control</span> seize cameras/turrets/doors <span class="tag">Cloak</span> hide <span class="tag">Slide</span> flee ICE <span class="tag">Virus</span> permanent change <span class="tag">Zap</span> attack (1d6 REZ to programs — or a rival runner's brain)</p>
+<p><strong>Black ICE</strong> hunts you across floors (Hellhound, Kraken, Wisp, Dragon…). It takes 2 deck slots; it can kill you through the jack. NetWatch started building the <strong>Black Wall</strong> in secret in 2044 — in 2045 it's a rumor, not the monolith of 2077.</p>
+</div></section>
+
+<section id="city"><div class="wrap">
+<h2>Night City 2045 — Where Things Are</h2>
+<div class="tblwrap"><table>
+<tr><th>Place</th><th>Character</th></tr>
+<tr><td><strong>City Center</strong></td><td>Ground zero. Fenced ruin/deadzone, radioactive patches, Scavvers picking the bones, corp money creeping back at the edges.</td></tr>
+<tr><td><strong>Watson</strong></td><td>Reconstruction frontier — megabuildings rising over shantytowns; Kabuki Market; <span class="m">Maelstrom</span> turf.</td></tr>
+<tr><td><strong>University District</strong></td><td>Spared by the war; brownstones and academia; comparatively safe.</td></tr>
+<tr><td><strong>Little Europe / the Glen</strong></td><td>Rebuilding urban core; the Glen is the new seat of city government, corp-backed.</td></tr>
+<tr><td><strong>Heywood</strong></td><td>Split in 2038: wealthy North Heywood vs poor Santo Domingo (<span class="m">Valentinos</span>, <span class="m">6th Street</span>).</td></tr>
+<tr><td><strong>Pacifica</strong></td><td>NOT abandoned yet — a corp-sponsored resort build around Playland by the Sea. Optimism with an expiration date.</td></tr>
+<tr><td><strong>Combat Zones</strong></td><td>Four of them, plural — NCPD-abandoned districts where the reconstruction never arrived.</td></tr>
+<tr><td><strong>Beavervilles</strong></td><td>Container/tent cities on the fringe (Rancho Coronado the biggest) — war-refugee housing that became permanent.</td></tr>
+</table></div>
+<h3>Corps</h3>
+<p><strong>Arasaka</strong> exiled, hated, scheming re-entry through three internal factions · <strong>Militech</strong> nationalized under NUSA · <strong>Biotechnica</strong> biotech/agri · <strong>Petrochem</strong> energy · <strong>Zetatech</strong> electronics &amp; the Atlus AV · <strong>Rocklin Augmentics</strong> the hot cyberware brand (fashion + function) · <strong>Trauma Team</strong> Silver/Gold/Platinum extraction — crews pool eddies for one shared card · <strong>Network 54</strong> owns the narrative · <strong>Ziggurat</strong> rebuilding citywide comms.</p>
+<h3>Gangs</h3>
+<p><strong>Maelstrom</strong> chrome-worship cultists · <strong>Tyger Claws</strong> disciplined Japantown vice, old Arasaka ties · <strong>Valentinos</strong> familia, honor code, Heywood · <strong>6th Street</strong> war-vet protection racket gone sour · <strong>Piranhas</strong> Smash-soaked hedonists · <strong>Bozos</strong> sadist clowns with sculpted razor grins · <strong>Inquisitors</strong> anti-chrome zealots · <strong>Reckoners</strong> doomsday cult · <strong>Scavvers</strong> ruin-pickers · Nomad nations: <strong>Aldecaldos</strong> (construction/transport), <strong>Snake Nation</strong> (largest), <strong>Jodes</strong> (eco-refugee farmers) + four more.</p>
+<h3>Daily props</h3>
+<p><span class="tag">the Agent</span> your AI phone <span class="tag">eddies</span> eurodollars <span class="tag">kibble &amp; prepack</span> processed food staples <span class="tag">Vendits</span> street machines <span class="tag">screamsheets</span> tabloid news <span class="tag">Night Markets</span> the social heartbeat <span class="tag">braindance</span> recorded-experience parlors <span class="tag">colmados</span> corner stores <span class="tag">'dorph</span> combat endorphins <span class="tag">Smash</span> gutter drug-drink</p>
+</div></section>
+
+<section id="slang"><div class="wrap">
+<h2>Slang — the Roleplay Voice</h2>
+<dl>
+<dt>choom / choomba</dt><dd>friend, trusted ally. The foundational term.</dd>
+<dt>preem</dt><dd>top-shelf, excellent. <em>"Preem chrome, choom."</em></dd>
+<dt>nova</dt><dd>awesome, cool.</dd>
+<dt>cherry / skintight</dt><dd>mint condition / flawlessly executed.</dd>
+<dt>gonk</dt><dd>idiot. Affectionate between chooms, a real burn to strangers.</dd>
+<dt>delta</dt><dd>to leave fast. <em>"Time to delta."</em></dd>
+<dt>flatline / zeroed</dt><dd>to kill / dead.</dd>
+<dt>chrome / borged</dt><dd>cyberware / heavily converted.</dd>
+<dt>iron</dt><dd>a gun.</dd>
+<dt>klep</dt><dd>to steal.</dd>
+<dt>eddies / scratch / jack</dt><dd>money.</dd>
+<dt>biz / gig / cred</dt><dd>business / a job / reputation.</dd>
+<dt>input / output</dt><dd>romantic partner slang.</dd>
+<dt>ripperdoc</dt><dd>back-alley cyber-surgeon.</dd>
+<dt>corpo / suit</dt><dd>corporate type (derogatory from street level).</dd>
+<dt>mook</dt><dd>disposable goon.</dd>
+<dt>joytoy / exotic</dt><dd>sex worker / heavily biosculpted person.</dd>
+<dt>edgerunner</dt><dd>you — a merc living on the edge of the law.</dd>
+<dt>jack in / deck / ICE / Black ICE / demon</dt><dd>runner terms: connect / cyberdeck / net security / the lethal kind / hostile autonomous program.</dd>
+<dt>cyberpsycho</dt><dd>someone the chrome ate.</dd>
+</dl>
+</div></section>
+
+<section id="visual"><div class="wrap">
+<h2>Image-Model Prompting Guide</h2>
+
+<h3>Three style targets — pick one per prompt</h3>
+<div class="grid">
+<div class="card"><strong>RED corebook art</strong> <span class="dim">(cover: Anselm Zielonka)</span><br><code>painted digital illustration, gritty textured brushwork, high-contrast chiaroscuro, muted palette with red/amber accents, moody noir composition, grain over polish</code></div>
+<div class="card cyan"><strong>2077 photoreal</strong><br><code>photorealistic game render, cinematic volumetric lighting, PBR materials, wet reflective streets, neon fog, megastructure backdrop</code></div>
+<div class="card mag"><strong>Edgerunners anime</strong> <span class="dim">(Studio Trigger)</span><br><code>cel-shaded anime, aggressive linework, chromatic motion afterimages, fluorescent oversaturated palette, dynamic Dutch angle</code></div>
+</div>
+
+<h3>The palette that says "Time of the Red" (not generic cyberpunk)</h3>
+<div class="card red"><strong>Warm base, rare neon.</strong> <code>crimson overcast sky, rust and ochre color grading, sodium-vapor streetlight, dust-filtered warm light, oxidized metal tones, smog-orange haze, a single cool neon accent against a warm red-brown scene</code><br><span class="dim">Save the saturated teal-magenta duotone for 2077-era prompts. RED is dirtier, post-war, warm.</span></div>
+
+<h3>Fashion styles → prompt vocabulary</h3>
+<div class="tblwrap"><table>
+<tr><th>Style</th><th>Prompt terms</th></tr>
+<tr><td><strong>Urban Flash</strong></td><td>color-shift iridescent fabric, LED video-jacket panels, skin-tight vinyl, chrome trim, sheer mesh cutouts, holographic patches, thigh-high boots, neon piping</td></tr>
+<tr><td><strong>Nomad Leathers</strong></td><td>weathered brown leather duster, fringe, denim, combat boots, bandana, buckle hardware, dust-covered, patched repairs, utility belt</td></tr>
+<tr><td><strong>Businesswear</strong></td><td>tailored pantsuit, structured shoulders, monochrome charcoal, silk blouse, corp badge lanyard, severe ponytail, minimal jewelry</td></tr>
+<tr><td><strong>Asia Pop</strong></td><td>pastel-and-neon color blocking, oversized graphic hoodie, platform sneakers, layered plaid, statement hair clips, cyber-idol aesthetic</td></tr>
+<tr><td><strong>High Fashion</strong></td><td>avant-garde asymmetric draping, architectural silhouette, metallic brocade, statement collar, runway-editorial pose</td></tr>
+<tr><td><strong>Leisurewear</strong></td><td>cropped tracksuit, mesh panels, reflective piping, pastel-and-black, chunky trainers</td></tr>
+<tr><td><strong>Bohemian</strong></td><td>flowing maxi skirt, paisley, fringe trim, layered scarves, round tinted glasses, loose center-parted hair</td></tr>
+<tr><td><strong>Bag Lady Chic</strong></td><td>layered mismatched rags, patched thermal poncho, duct-taped boots, scavenged fabric, grays and browns, weathered texture</td></tr>
+<tr><td><strong>Generic Chic</strong></td><td>plain fitted tee, mall-brand jacket, mid-rise jeans, no logos, muted primaries</td></tr>
+</table></div>
+
+<h3>Cyberware visual vocabulary</h3>
+<ul>
+<li><strong>Eyes:</strong> <code>glowing cybernetic iris ring, Kiroshi-style optic lens, faint amber ocular glow, HUD reflection in eye</code></li>
+<li><strong>Face/skull:</strong> <code>chrome jaw plate, brushed-titanium cheek panel, seam lines along bone structure, asymmetric single-side augmentation</code></li>
+<li><strong>Neck ports:</strong> <code>twin data-jack ports at nape, chrome socket ring, blinking status LED, coiled cable from open jack</code></li>
+<li><strong>Arms by brand:</strong> <span class="accent">Kiroshi</span> = pearlescent white/chrome, soft blue accents · <span class="accent">Militech</span> = matte-black tactical, exposed hydraulics · <span class="accent">Arasaka</span> = obsidian-and-red lacquer, gold trim, angular elegance</li>
+<li><strong>Skin/hair:</strong> <code>subdermal LED tracery along collarbone, pulsing light beneath translucent skin, fiber-optic techhair with glowing tips</code></li>
+</ul>
+
+<h3>Environment prompts</h3>
+<ul>
+<li><strong>Sky:</strong> <code>blood-red sky choked with drifting ash, sun a dull red disc, dust-orange horizon</code></li>
+<li><strong>Skyline:</strong> <code>unfinished megabuildings wrapped in scaffolding, construction cranes silhouetted against a red sky, new glass beside bombed-out ruins</code></li>
+<li><strong>Hot Zone:</strong> <code>collapsed high-rise rubble, rebar skeletons, tent city in the shadow of ruins, oil-drum fires</code></li>
+<li><strong>Night Market:</strong> <code>hanging lanterns mixed with neon signage, food-stall steam lit pink and green, tangled cables overhead, wet pavement reflections</code></li>
+<li><strong>Housing:</strong> <code>vertical favela of stacked shipping containers, laundry lines and cables, jury-rigged balconies, window-glow through container gaps</code></li>
+</ul>
+
+<h3>Ready-to-use portrait scaffolds</h3>
+<pre>Portrait of a female Solo mercenary, weathered brown leather duster over tactical
+undersuit, fringed shoulder panel, bandana, chrome Militech cyberarm with exposed
+hydraulic joints, faint blue subdermal LED along forearm, single glowing cyberoptic.
+Three-quarter body, low angle, half-ruined highway overpass behind her.
+Style: Cyberpunk RED tabletop cover art, painted digital illustration, dramatic
+single-source lighting. Crimson dust-filtered sunset, warm rim light, rust-orange
+haze, sodium streetlight accent.</pre>
+<pre>Portrait of a female netrunner, iridescent color-shift bodysuit with sheer mesh
+cutouts, embedded LED jacket panel cycling glitch patterns, chrome-trimmed thigh-high
+boots, twin data-jack ports glowing faint blue at the nape of her neck, techhair
+with glowing fiber-optic tips. Close-up, seated in a cramped apartment lit by
+monitor glow. Style: photorealistic cinematic render, volumetric lighting. Cool
+cyan monitor glow against warm red ambient window light, deep shadow.</pre>
+<pre>Portrait of a female rockergirl on stage, Asia Pop styling — pastel-and-neon
+color-blocked cropped jacket, platform boots, statement hair clips, subdermal LED
+strip pulsing along her collarbone in time with the music, holding a glowing
+synth-guitar. Dynamic Dutch angle, crowd silhouettes and stage haze behind her.
+Style: Cyberpunk Edgerunners anime, Studio Trigger, cel-shaded, chromatic motion
+afterimage. Hyper-saturated fluorescent stage neon, pink and green glow.</pre>
+<pre>Portrait of a female Media journalist, tailored charcoal pantsuit, silk blouse,
+chrome Kiroshi cyberoptic ring, chipware socket behind ear, severe ponytail, corp
+press badge. Mid-shot, confident stance, half-built megabuilding wrapped in
+scaffolding under a red haze sky behind her. Style: Cyberpunk RED cover art, gritty
+painted illustration, high-contrast chiaroscuro. Dust-orange overcast, cool interior
+backlight, muted desaturated palette.</pre>
+</div></section>
+
+<section id="refs"><div class="wrap">
+<h2>Reference Links</h2>
+<ul>
+<li><a href="https://www.artstation.com/artwork/mqgJaY">RED cover art — Anselm Zielonka (ArtStation)</a></li>
+<li><a href="https://www.artstation.com/artwork/8lym4Q">RED interior art — Eddie Mendoza</a> · <a href="https://www.artstation.com/artwork/nQyxzr">Richard Bagnall</a> · <a href="https://www.artstation.com/artwork/d81ayW">Neil Branquinho</a> · <a href="https://www.artstation.com/artwork/elgGYP">Black Chrome</a></li>
+<li><a href="https://cyberpunk.fandom.com/wiki/Fashion">Cyberpunk Wiki — Fashion styles</a> · <a href="https://cyberpunk.fandom.com/wiki/Time_of_the_Red">Time of the Red</a> · <a href="https://cyberpunk.fandom.com/wiki/Night_City_2045">Night City 2045</a></li>
+<li><a href="https://rtalsoriangames.com/night-city-2045/">R. Talsorian — Night City 2045</a> · <a href="https://rtalsoriangames.com/2020/10/16/cyberpunk-red-alert-lifepath/">Lifepath</a> · <a href="https://rtalsoriangames.com/2020/11/06/cyberpunk-red-alert-the-economy/">Economy</a></li>
+<li><a href="https://press.cdprojektred.com/en/233/472">CDPR Press — Edgerunners assets</a></li>
+</ul>
+</div></section>
+
+<footer><div class="wrap">Compiled from R. Talsorian Games material, the Roll20 RED compendium, the Cyberpunk Wiki, and official art sources. For table use — check rulings against the corebook where it matters.</div></footer>
+</body>
+</html>
