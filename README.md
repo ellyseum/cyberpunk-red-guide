@@ -2,7 +2,7 @@
 
 [![quality](https://github.com/ellyseum/cyberpunk-red-guide/actions/workflows/quality.yml/badge.svg)](https://github.com/ellyseum/cyberpunk-red-guide/actions/workflows/quality.yml)
 
-A single-page player reference for **Cyberpunk RED** (R. Talsorian Games): a rules crash course, Night City 2045 lore, a slang glossary for roleplay voice, table tools (dice roller, character keeper, initiative tracker), and an image-model prompting guide for character art with style targets, fashion vocabulary, palette notes and ready-to-use portrait prompts.
+A single-page player reference for **Cyberpunk RED** (R. Talsorian Games): a rules crash course, Night City 2045 lore, a slang glossary for roleplay voice, table tools (dice roller, character keeper, initiative tracker, lifepath spinner), and an image-model prompting guide for character art with style targets, fashion vocabulary, palette notes and ready-to-use portrait prompts.
 
 **Live page:** https://ellyseum.me/cyberpunk-red-guide/
 
