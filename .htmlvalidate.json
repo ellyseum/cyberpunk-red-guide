@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": [],
+  "rules": {
+    "close-order": "error",
+    "no-dup-id": "error",
+    "no-unknown-elements": "error",
+    "element-required-attributes": "error",
+    "attribute-allowed-values": "error",
+    "no-raw-characters": "error",
+    "doctype-html": "error",
+    "element-name": "error"
+  }
+}
